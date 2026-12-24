@@ -1,0 +1,222 @@
+package com.example.data.local
+
+object OfflineCveSeedData {
+    val entries: List<CveEntryEntity> = listOf(
+        CveEntryEntity(
+            cveId = "CVE-2024-6387",
+            title = "OpenSSH regreSSHion Signal Handler Race",
+            product = "OpenSSH",
+            category = "SSH",
+            severity = "HIGH",
+            cvssScore = 8.1,
+            affectedPorts = "22",
+            description = "Signal handler race condition in OpenSSH server (sshd) on glibc-based Linux systems may allow unauthenticated remote code execution.",
+            remediation = "Upgrade OpenSSH to 9.8p1 or later, or set LoginGraceTime to 0 in sshd_config as a temporary mitigation.",
+            publishedYear = 2024
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2023-48795",
+            title = "Terrapin SSH Prefix Truncation",
+            product = "SSH / ChaCha20-Poly1305",
+            category = "SSH",
+            severity = "MEDIUM",
+            cvssScore = 5.9,
+            affectedPorts = "22",
+            description = "Protocol flaw allowing an active MITM attacker to downgrade SSH connection security by manipulating sequence numbers during handshake.",
+            remediation = "Update SSH clients and servers to support strict key exchange (kex-strict) extensions.",
+            publishedYear = 2023
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2023-44487",
+            title = "HTTP/2 Rapid Reset DoS",
+            product = "HTTP/2 Servers & Proxies",
+            category = "HTTP",
+            severity = "HIGH",
+            cvssScore = 7.5,
+            affectedPorts = "80, 443, 8080, 8443",
+            description = "Malformed HTTP/2 stream cancellation floods can exhaust server CPU and memory resources on reverse proxies and load balancers.",
+            remediation = "Patch web servers and proxies (Nginx, Envoy, HAProxy, Tomcat) and enforce concurrent stream limits.",
+            publishedYear = 2023
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2024-3094",
+            title = "XZ Utils Compromised Upstream Tarball",
+            product = "XZ Utils / liblzma",
+            category = "SSH",
+            severity = "CRITICAL",
+            cvssScore = 10.0,
+            affectedPorts = "22",
+            description = "Supply-chain compromise in XZ Utils 5.6.0 and 5.6.1 targeted systemd-linked OpenSSH authentication on affected Linux distributions.",
+            remediation = "Immediately downgrade xz-utils to 5.4.x or a patched vendor release and audit exposed SSH hosts.",
+            publishedYear = 2024
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2022-3602",
+            title = "OpenSSL X.509 Punycode Buffer Overflow",
+            product = "OpenSSL 3.0",
+            category = "TLS",
+            severity = "HIGH",
+            cvssScore = 7.5,
+            affectedPorts = "443, 8443",
+            description = "Buffer overrun in OpenSSL X.509 email address verification could trigger crashes or memory corruption when parsing malicious certificates.",
+            remediation = "Upgrade OpenSSL to 3.0.7 or newer on servers and embedded TLS endpoints.",
+            publishedYear = 2022
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2014-0160",
+            title = "OpenSSL Heartbleed Memory Disclosure",
+            product = "OpenSSL",
+            category = "TLS",
+            severity = "HIGH",
+            cvssScore = 7.5,
+            affectedPorts = "443, 993, 995, 8443",
+            description = "Missing bounds check in TLS Heartbeat extension allows remote servers or clients to leak up to 64 KB of process memory per request.",
+            remediation = "Upgrade OpenSSL beyond 1.0.1g, rotate TLS private keys, and revoke affected certificates.",
+            publishedYear = 2014
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2014-3566",
+            title = "POODLE SSLv3 Padding Oracle",
+            product = "SSLv3 Protocol",
+            category = "TLS",
+            severity = "LOW",
+            cvssScore = 3.4,
+            affectedPorts = "443",
+            description = "Design flaw in SSL 3.0 CBC cipher padding lets a network intermediary decrypt parts of legacy encrypted traffic.",
+            remediation = "Disable SSLv3, TLS 1.0, and TLS 1.1; enforce TLS 1.2 or TLS 1.3 only.",
+            publishedYear = 2014
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2020-25681",
+            title = "DNSpooq Dnsmasq Buffer Overflow",
+            product = "Dnsmasq",
+            category = "DNS",
+            severity = "HIGH",
+            cvssScore = 8.1,
+            affectedPorts = "53",
+            description = "Multiple memory corruption flaws in dnsmasq DNSSEC response handling commonly shipped in home and SOHO routers.",
+            remediation = "Update dnsmasq to 2.83 or later via router firmware updates and restrict WAN DNS access.",
+            publishedYear = 2021
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2021-44228",
+            title = "Log4j2 JNDI Remote Code Execution",
+            product = "Apache Log4j2",
+            category = "HTTP",
+            severity = "CRITICAL",
+            cvssScore = 10.0,
+            affectedPorts = "80, 443, 8080, 8443",
+            description = "Unrestricted JNDI lookup evaluation inside logged request headers allowed remote code execution on unpatched Java services.",
+            remediation = "Upgrade Apache Log4j2 to 2.17.1+ and restrict outbound LDAP/RMI egress traffic.",
+            publishedYear = 2021
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2023-20198",
+            title = "Cisco IOS XE Web UI Privilege Escalation",
+            product = "Cisco IOS XE",
+            category = "Router",
+            severity = "CRITICAL",
+            cvssScore = 10.0,
+            affectedPorts = "80, 443",
+            description = "Authentication bypass in exposed HTTP/HTTPS management interfaces on enterprise network appliances.",
+            remediation = "Disable internet-facing HTTP/HTTPS management servers and apply Cisco security updates.",
+            publishedYear = 2023
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2024-3400",
+            title = "PAN-OS GlobalProtect Command Injection",
+            product = "Palo Alto PAN-OS",
+            category = "VPN",
+            severity = "CRITICAL",
+            cvssScore = 10.0,
+            affectedPorts = "443",
+            description = "Input validation defect in GlobalProtect gateway telemetry feature allowed unauthenticated remote execution.",
+            remediation = "Upgrade PAN-OS to fixed releases and restrict management access to trusted subnets.",
+            publishedYear = 2024
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2023-4966",
+            title = "Citrix Bleed Session Token Leakage",
+            product = "NetScaler ADC / Gateway",
+            category = "VPN",
+            severity = "CRITICAL",
+            cvssScore = 9.4,
+            affectedPorts = "443",
+            description = "Buffer over-read in NetScaler Gateway exposed sensitive session tokens in HTTP responses.",
+            remediation = "Patch NetScaler ADC/Gateway and terminate all active user sessions after upgrading.",
+            publishedYear = 2023
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2024-21887",
+            title = "Ivanti Connect Secure Command Injection",
+            product = "Ivanti Connect Secure",
+            category = "VPN",
+            severity = "CRITICAL",
+            cvssScore = 9.1,
+            affectedPorts = "443",
+            description = "Command injection affecting web administration components in Ivanti VPN gateways.",
+            remediation = "Apply vendor patches immediately and run integrity verification tools.",
+            publishedYear = 2024
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2017-13077",
+            title = "KRACK WPA2 Key Reinstallation",
+            product = "IEEE 802.11 / WPA2",
+            category = "Wi-Fi",
+            severity = "HIGH",
+            cvssScore = 8.1,
+            affectedPorts = "LAN",
+            description = "Flaw in the WPA2 four-way handshake allowed nonce reuse and packet decryption on unpatched Wi-Fi clients.",
+            remediation = "Install OS and router firmware patches and prefer WPA3 or end-to-end VPN encryption on Wi-Fi.",
+            publishedYear = 2017
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2020-24588",
+            title = "FragAttacks Wi-Fi Aggregation Flaw",
+            product = "IEEE 802.11 Clients & APs",
+            category = "Wi-Fi",
+            severity = "MEDIUM",
+            cvssScore = 6.5,
+            affectedPorts = "LAN",
+            description = "Design and implementation flaws in Wi-Fi frame aggregation and fragmentation affecting mixed networks.",
+            remediation = "Keep Wi-Fi device firmware updated and tunnel sensitive traffic inside TLS or WireGuard.",
+            publishedYear = 2021
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2023-38408",
+            title = "OpenSSH Forwarded Agent PKCS#11 Issue",
+            product = "OpenSSH ssh-agent",
+            category = "SSH",
+            severity = "CRITICAL",
+            cvssScore = 9.8,
+            affectedPorts = "22",
+            description = "Untrusted PKCS#11 provider loading could occur when SSH agent forwarding is enabled to compromised hosts.",
+            remediation = "Upgrade OpenSSH to 9.3p2+ and avoid enabling ForwardAgent to untrusted servers.",
+            publishedYear = 2023
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2021-41773",
+            title = "Apache HTTP Server Path Traversal",
+            product = "Apache httpd 2.4.49",
+            category = "HTTP",
+            severity = "HIGH",
+            cvssScore = 7.5,
+            affectedPorts = "80, 443, 8080",
+            description = "Path normalization regression allowed reading files outside configured document roots.",
+            remediation = "Upgrade Apache HTTP Server to 2.4.51 or later and verify Directory permissions.",
+            publishedYear = 2021
+        ),
+        CveEntryEntity(
+            cveId = "CVE-2020-1967",
+            title = "OpenSSL TLS 1.3 NULL Dereference",
+            product = "OpenSSL 1.1.1d–f",
+            category = "TLS",
+            severity = "HIGH",
+            cvssScore = 7.5,
+            affectedPorts = "443, 8443",
+            description = "Specially crafted signature_algorithms_cert TLS 1.3 extension can crash OpenSSL endpoints.",
+            remediation = "Upgrade OpenSSL to 1.1.1g or a maintained OpenSSL 3.x branch.",
+            publishedYear = 2020
+        )
+    )
+}

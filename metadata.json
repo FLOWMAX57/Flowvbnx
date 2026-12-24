@@ -1,0 +1,6 @@
+{
+  "name": "Flow VPN X",
+  "description": "Advanced Android VPN tunnel manager with multi-protocol support, configuration import/export, offline CVE reference, and network diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
